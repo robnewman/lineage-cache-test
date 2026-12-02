@@ -4,10 +4,9 @@ nextflow.enable.dsl = 2
 // No timestamps or random values, so the same inputs always give the same task hashes.
 
 params.samples = 'a,b,c'     // comma-separated; change one value to force a partial rerun
-params.outdir  = 'results'   // use a bucket path you can write to, e.g. s3://my-bucket/lineage-test
+params.outdir  = 's3://a-test-bucket-eend-us-east-1/lineage-globalcache-test'   // use a bucket path you can write to, e.g. s3://my-bucket/lineage-test
 
 process MAKE {
-    container 'ubuntu:22.04'
 
     input:
     val x
@@ -22,7 +21,6 @@ process MAKE {
 }
 
 process UPPER {
-    container 'ubuntu:22.04'
     publishDir params.outdir, mode: 'copy'
 
     input:
