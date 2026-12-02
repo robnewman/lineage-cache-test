@@ -1,0 +1,9 @@
+.nextflow/
+.nextflow.log*
+work/
+results/
+.lineage/
+timeline*.html
+report*.html
+trace*.txt
+dag*.html

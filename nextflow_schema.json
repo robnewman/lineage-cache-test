@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "lineage-cache-test pipeline parameters",
+  "description": "Tiny deterministic pipeline for testing Seqera Platform global cache and data lineage",
+  "type": "object",
+  "$defs": {
+    "input_output_options": {
+      "title": "Input/output options",
+      "type": "object",
+      "properties": {
+        "samples": {
+          "type": "string",
+          "default": "a,b,c",
+          "description": "Comma-separated sample names. Change one value to force a partial rerun."
+        },
+        "outdir": {
+          "type": "string",
+          "format": "directory-path",
+          "description": "Where outputs are published, e.g. s3://my-bucket/lineage-test. Must be writable by the compute environment.",
+          "default": "results"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/$defs/input_output_options"
+    }
+  ]
+}
